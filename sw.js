@@ -23,15 +23,28 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
-  let key = request;
   if (request.mode === "navigate") {
-    // Only the site's own front page is answered from the stored copy; any
-    // other address gets the host's normal answer.
+    // Only the site's own front page is handled here; any other address gets
+    // the host's normal answer.
     const page = url.origin + url.pathname;
     if (page !== SHELL && page !== SHELL + "index.html") return;
-    key = SHELL;
+    // The page itself comes from the network when there is one, so a visitor
+    // sees a new version on their next visit rather than whenever every old
+    // tab happens to have closed. Its scripts are named by content, so a new
+    // page asks for new files and an old stored page keeps its old ones.
+    // Without a connection, or when it is too slow, the stored page is used.
+    event.respondWith(
+      caches.open(CACHE).then(async (cache) => {
+        const stored = await cache.match(SHELL, { ignoreSearch: true, ignoreVary: true });
+        const fresh = fetch(SHELL, { cache: "no-cache" }).then((response) => (response.ok ? response : Promise.reject(new Error("bad status"))));
+        if (!stored) return fresh;
+        const slow = new Promise((resolve) => setTimeout(() => resolve(stored), 3000));
+        return Promise.race([fresh.catch(() => stored), slow]);
+      }),
+    );
+    return;
   }
   event.respondWith(
-    caches.open(CACHE).then((cache) => cache.match(key, { ignoreSearch: true, ignoreVary: true }).then((hit) => hit || fetch(request))),
+    caches.open(CACHE).then((cache) => cache.match(request, { ignoreSearch: true, ignoreVary: true }).then((hit) => hit || fetch(request))),
   );
 });
