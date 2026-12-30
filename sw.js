@@ -1,7 +1,7 @@
 // Cache storage is shared by every site on the same origin, so the name
 // carries this site's own path and only caches under that path are removed.
 const PREFIX = "holdreset:" + self.registration.scope + ":";
-const CACHE = PREFIX + "76f79498776a4509";
+const CACHE = PREFIX + "fa9513756d636750";
 const FILES = ["./","assets/index-Cp0EVtBi.js","assets/index-Cs9cnZaL.css","icon-dark.svg","icon.svg","manifest.webmanifest"];
 const SHELL = new URL("./", self.registration.scope).href;
 self.addEventListener("install", (event) => {
