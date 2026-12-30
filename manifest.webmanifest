@@ -1,0 +1,24 @@
+{
+  "name": "HoldReset",
+  "short_name": "HoldReset",
+  "description": "Hold your progress. Move it safely. Inspect, compare, and convert retro saves right in your browser.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080A14",
+  "theme_color": "#080A14",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-dark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
