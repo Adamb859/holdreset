@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="arcade" data-guide="desmume-to-delta">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Move a DeSmuME .dsv to Delta on iPhone or iPad</title>
+  <meta name="description" content="Keep your DS progress when moving to Delta. Learn why both files end in .dsv and how to import the copy without a DeSmuME footer.">
+  <link rel="canonical" href="https://adamb859.github.io/holdreset/desmume-to-delta.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HoldReset">
+  <meta property="og:title" content="Move a DeSmuME .dsv to Delta on iPhone or iPad">
+  <meta property="og:description" content="Keep your DS progress when moving to Delta. Learn why both files end in .dsv and how to import the copy without a DeSmuME footer.">
+  <meta property="og:url" content="https://adamb859.github.io/holdreset/desmume-to-delta.html">
+  <meta property="og:image" content="https://adamb859.github.io/holdreset/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="HoldReset: convert and compare retro game saves. A shelf of five game cartridges.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#080A14">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <script type="module" crossorigin src="./assets/index-Cx-zHW-W.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-QwQ1h_Bl.css">
+</head>
+<body>
+  <div id="app"><div class="guide-static">
+<p><a href="./">HoldReset</a></p>
+<h1>Move a DeSmuME save to Delta</h1>
+<p>Both emulators use .dsv for Nintendo DS saves. Delta’s melonDS core uses plain save data, so HoldReset removes a valid DeSmuME footer while keeping the .dsv extension.</p>
+<h2>Get the save out (DeSmuME)</h2>
+<ol><li>Use the game’s Save menu or a save point, then close DeSmuME.</li><li>Copy the game’s battery save ending in .dsv. Open the copy here and choose Delta.</li><li>Store the download separately so you can tell the two .dsv files apart.</li></ol>
+<h2>Put it in (Delta)</h2>
+<ol><li>Back up any existing Delta save first. Long-press the same game and choose Manage Save File → Export Save File.</li><li>Long-press the game again and choose Manage Save File → Import Save File. Select the downloaded .dsv.</li><li>Start the game without loading a state. Check the in-game Continue screen.</li></ol>
+<h2>Troubleshooting</h2>
+<dl><dt>The download has the same name.</dt><dd>Check the receipt. A DeSmuME footer removal makes the copy 122 bytes shorter, even with the same name.</dd><dt>The game offers only a new game.</dt><dd>Check that you imported the converted copy for the same game version. Compare it with Delta’s own export.</dd></dl>
+<p>Instructions checked against emulator documentation on 2026-12-30</p>
+</div></div>
+</body>
+</html>

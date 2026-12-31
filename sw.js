@@ -1,15 +1,40 @@
 // Cache storage is shared by every site on the same origin, so the name
 // carries this site's own path and only caches under that path are removed.
 const PREFIX = "holdreset:" + self.registration.scope + ":";
-const CACHE = PREFIX + "fa9513756d636750";
-const FILES = ["./","assets/index-Cp0EVtBi.js","assets/index-Cs9cnZaL.css","icon-dark.svg","icon.svg","manifest.webmanifest"];
+const CACHE = PREFIX + "af963827ae802689";
+const FILES = ["./","assets/index-Cx-zHW-W.js","assets/index-QwQ1h_Bl.css","delta-to-retroarch-gba.html","desmume-to-delta.html","desmume-to-sav.html","duckstation-to-retroarch.html","icon-dark.svg","icon.svg","manifest.webmanifest","retroarch-to-delta-n64.html","srm-to-sav.html"];
 const SHELL = new URL("./", self.registration.scope).href;
+// Every page of the site, by the address it is stored under. The front page
+// answers to the folder and to index.html; a guide answers with or without
+// its .html ending.
+const PAGES = new Map([[SHELL, SHELL], [SHELL + "index.html", SHELL]]);
+for (const path of FILES) {
+  if (!path.endsWith(".html")) continue;
+  const address = new URL(path, SHELL).href;
+  PAGES.set(address, address);
+  PAGES.set(address.slice(0, -5), address);
+}
 self.addEventListener("install", (event) => {
   // cache: "reload" skips the browser's own cache, so an older page can never
   // be stored alongside newer scripts.
   const requests = FILES.map((path) => new Request(new URL(path, self.registration.scope), { cache: "reload" }));
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(requests)));
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.addAll(requests);
+    // A page stored during a deployment could name files from the version
+    // before. Installing then fails, and the worker already in place stays.
+    for (const path of FILES) {
+      if (path !== "./" && !path.endsWith(".html")) continue;
+      const page = await cache.match(new URL(path, self.registration.scope).href, MATCH);
+      for (const name of assetsOf(await page.text())) {
+        if (!(await cache.match(name, MATCH))) throw new Error("page and files are from different versions");
+      }
+    }
+  })());
 });
+function assetsOf(html) {
+  return [...html.matchAll(/(?:src|href)="(\.\/assets\/[^"]+)"/g)].map((m) => new URL(m[1], SHELL).href);
+}
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
@@ -35,12 +60,13 @@ async function stored(key) {
 // A fresh page is only used once it has arrived in full and every script and
 // stylesheet it names is in hand, so a connection that drops part-way can
 // never leave a new page without its files.
-async function freshPage(request) {
-  const response = await fetch(request, { cache: "no-cache" });
-  if (response.type === "opaqueredirect") return response;
+// The page is asked for by its own stored address, so a host that answers an
+// address without .html with some other page cannot put that page here.
+async function freshPage(page) {
+  const response = await fetch(page, { cache: "no-cache" });
   if (!response.ok) throw new Error("bad status");
   const html = await response.text();
-  const names = [...html.matchAll(/(?:src|href)="(\.\/assets\/[^"]+)"/g)].map((m) => new URL(m[1], SHELL).href);
+  const names = assetsOf(html);
   const cache = await caches.open(CACHE);
   await Promise.all(names.map(async (name) => {
     if (await stored(name)) return;
@@ -55,17 +81,17 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
   if (request.mode === "navigate") {
-    // Only the site's own front page is handled here; any other address gets
-    // the host's normal answer.
-    const page = url.origin + url.pathname;
-    if (page !== SHELL && page !== SHELL + "index.html") return;
+    // Only the site's own pages are handled here; any other address gets the
+    // host's normal answer.
+    const page = PAGES.get(url.origin + url.pathname);
+    if (!page) return;
     // The page comes from the network when there is one, so a visitor sees a
     // new version on their next visit. Without a connection, or when it takes
     // longer than three seconds, the stored page is used.
     event.respondWith((async () => {
       let old;
-      try { old = await stored(SHELL); } catch { return fetch(request); }
-      const fresh = freshPage(request);
+      try { old = await stored(page); } catch { return fetch(request); }
+      const fresh = freshPage(page);
       if (!old) return fresh;
       const slow = new Promise((resolve) => setTimeout(() => resolve(old), 3000));
       return Promise.race([fresh.catch(() => old), slow]);

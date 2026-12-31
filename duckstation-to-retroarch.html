@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="arcade" data-guide="duckstation-to-retroarch">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>DuckStation .mcd to RetroArch Beetle PSX .srm</title>
+  <meta name="description" content="Copy a full DuckStation PlayStation memory card into the first slot of RetroArch’s Beetle PSX core and protect the previous card.">
+  <link rel="canonical" href="https://adamb859.github.io/holdreset/duckstation-to-retroarch.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HoldReset">
+  <meta property="og:title" content="DuckStation .mcd to RetroArch Beetle PSX .srm">
+  <meta property="og:description" content="Copy a full DuckStation PlayStation memory card into the first slot of RetroArch’s Beetle PSX core and protect the previous card.">
+  <meta property="og:url" content="https://adamb859.github.io/holdreset/duckstation-to-retroarch.html">
+  <meta property="og:image" content="https://adamb859.github.io/holdreset/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="HoldReset: convert and compare retro game saves. A shelf of five game cartridges.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#080A14">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <script type="module" crossorigin src="./assets/index-Cx-zHW-W.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-QwQ1h_Bl.css">
+</head>
+<body>
+  <div id="app"><div class="guide-static">
+<p><a href="./">HoldReset</a></p>
+<h1>Move a DuckStation memory card to RetroArch</h1>
+<p>A DuckStation .mcd can hold saves for several games. HoldReset checks the size and copies the whole raw card to an .srm for Beetle PSX. Replacing a card also replaces all its other saves.</p>
+<h2>Get the save out (DuckStation)</h2>
+<ol><li>Save to a memory card inside the game, then close the game in DuckStation.</li><li>On desktop, choose Tools → Open Data Directory and look in memcards. If you changed the card location, use that folder instead.</li><li>Copy the .mcd for the game and slot you used. Open the copy here and choose RetroArch (.srm).</li></ol>
+<h2>Put it in (RetroArch (Beetle PSX))</h2>
+<ol><li>Back up the entire existing Beetle PSX card first. Close the game, find the .srm under Settings → Directory and copy it outside the save folder.</li><li>Use the first card in Libretro format as your reference. Only create a test save if no card exists. Close the content after saving.</li><li>Give the download the same name and location as the first card. Reopen the same game or playlist and check the in-game load screen.</li></ol>
+<h2>Troubleshooting</h2>
+<dl><dt>I see .mcr files instead.</dt><dd>Check the core’s memory card settings. This route uses Libretro format in the first slot, called slot 0 by Beetle PSX.</dd><dt>I want to keep saves from both cards.</dt><dd>Keep both originals. This conversion copies the full card and cannot merge individual game saves.</dd></dl>
+<p>Instructions checked against emulator documentation on 2026-12-30</p>
+</div></div>
+</body>
+</html>

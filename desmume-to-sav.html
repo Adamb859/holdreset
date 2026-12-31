@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="arcade" data-guide="desmume-to-sav">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Convert a DeSmuME .dsv to a plain DS .sav</title>
+  <meta name="description" content="Find your in-game DeSmuME save, remove its 122-byte footer and check the plain .sav against the file your destination expects.">
+  <link rel="canonical" href="https://adamb859.github.io/holdreset/desmume-to-sav.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HoldReset">
+  <meta property="og:title" content="Convert a DeSmuME .dsv to a plain DS .sav">
+  <meta property="og:description" content="Find your in-game DeSmuME save, remove its 122-byte footer and check the plain .sav against the file your destination expects.">
+  <meta property="og:url" content="https://adamb859.github.io/holdreset/desmume-to-sav.html">
+  <meta property="og:image" content="https://adamb859.github.io/holdreset/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="HoldReset: convert and compare retro game saves. A shelf of five game cartridges.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#080A14">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <script type="module" crossorigin src="./assets/index-Cx-zHW-W.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-QwQ1h_Bl.css">
+</head>
+<body>
+  <div id="app"><div class="guide-static">
+<p><a href="./">HoldReset</a></p>
+<h1>Turn a DeSmuME .dsv into a plain .sav</h1>
+<p>DeSmuME adds information to the end of its DS saves. HoldReset checks for the footer, removes it when present and compares the remaining save bytes with the original.</p>
+<h2>Get the save out (DeSmuME)</h2>
+<ol><li>Save from inside the game. Close DeSmuME after the save finishes.</li><li>Copy the game’s .dsv from the battery save folder. Keep the original there.</li><li>Open the copy here and choose Plain save (.sav).</li></ol>
+<h2>Put it in (Plain DS save)</h2>
+<ol><li>Back up any existing destination save first. Use that copy as your reference. Only create a test save if none exists. Close the game before copying files.</li><li>If the emulator uses a plain .sav, put the download in the same folder with the exact name of the file the emulator created.</li><li>Start the game normally and check your progress before saving again.</li></ol>
+<h2>Troubleshooting</h2>
+<dl><dt>I only have a save state.</dt><dd>Back up the current battery save. Load the state in the original DeSmuME version and save inside the game.</dd><dt>The file is still the wrong size.</dt><dd>Compare it with a save the destination made. Removing the footer cannot fix a different cartridge size.</dd></dl>
+<p>Instructions checked against emulator documentation on 2026-12-30</p>
+</div></div>
+</body>
+</html>

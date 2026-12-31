@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="arcade" data-guide="delta-to-retroarch-gba">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Delta to RetroArch for GBA saves with the mGBA core</title>
+  <meta name="description" content="Export an in-game .sav from Delta and match the name and folder of the .srm that RetroArch’s mGBA core creates.">
+  <link rel="canonical" href="https://adamb859.github.io/holdreset/delta-to-retroarch-gba.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HoldReset">
+  <meta property="og:title" content="Delta to RetroArch for GBA saves with the mGBA core">
+  <meta property="og:description" content="Export an in-game .sav from Delta and match the name and folder of the .srm that RetroArch’s mGBA core creates.">
+  <meta property="og:url" content="https://adamb859.github.io/holdreset/delta-to-retroarch-gba.html">
+  <meta property="og:image" content="https://adamb859.github.io/holdreset/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="HoldReset: convert and compare retro game saves. A shelf of five game cartridges.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#080A14">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <script type="module" crossorigin src="./assets/index-Cx-zHW-W.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-QwQ1h_Bl.css">
+</head>
+<body>
+  <div id="app"><div class="guide-static">
+<p><a href="./">HoldReset</a></p>
+<h1>Move a GBA save from Delta to RetroArch</h1>
+<p>RetroArch’s mGBA core stores cartridge progress in an .srm file. HoldReset prepares that file from Delta’s Game Boy Advance export and checks the save bytes.</p>
+<h2>Get the save out (Delta)</h2>
+<ol><li>Save inside the GBA game in Delta and return to the library.</li><li>Long-press the game and choose Manage Save File → Export Save File. Keep a copy of the .sav.</li><li>Open it here, confirm Game Boy Advance if asked and choose RetroArch (.srm).</li></ol>
+<h2>Put it in (RetroArch (mGBA))</h2>
+<ol><li>Back up any existing mGBA .srm first. Close the game and check RetroArch’s Settings → Directory for the save location.</li><li>Use that backup as your reference. Only create a test save if none exists. Use mGBA for the same game and close the content after saving.</li><li>Put the download there under that exact .srm name. Open the game with mGBA and check Continue.</li></ol>
+<h2>Troubleshooting</h2>
+<dl><dt>I can’t find the file.</dt><dd>Look in the configured saves folder and its core subfolders. Save states have their own location.</dd><dt>The sizes differ.</dt><dd>Confirm you used the mGBA core. Compare the download with the core’s own file before replacing it.</dd></dl>
+<p>Instructions checked against emulator documentation on 2026-12-30</p>
+</div></div>
+</body>
+</html>

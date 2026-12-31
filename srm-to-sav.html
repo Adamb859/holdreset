@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="arcade" data-guide="srm-to-sav">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Convert RetroArch .srm to .sav for GBA games</title>
+  <meta name="description" content="Move an mGBA cartridge save to a plain .sav, check whether clock bytes were separated and match the destination’s own file.">
+  <link rel="canonical" href="https://adamb859.github.io/holdreset/srm-to-sav.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HoldReset">
+  <meta property="og:title" content="Convert RetroArch .srm to .sav for GBA games">
+  <meta property="og:description" content="Move an mGBA cartridge save to a plain .sav, check whether clock bytes were separated and match the destination’s own file.">
+  <meta property="og:url" content="https://adamb859.github.io/holdreset/srm-to-sav.html">
+  <meta property="og:image" content="https://adamb859.github.io/holdreset/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="HoldReset: convert and compare retro game saves. A shelf of five game cartridges.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#080A14">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <script type="module" crossorigin src="./assets/index-Cx-zHW-W.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-QwQ1h_Bl.css">
+</head>
+<body>
+  <div id="app"><div class="guide-static">
+<p><a href="./">HoldReset</a></p>
+<h1>Turn a RetroArch .srm into a GBA .sav</h1>
+<p>Several RetroArch cores use .srm for different formats. This route covers GBA saves from mGBA. HoldReset checks the cartridge bytes and offers any recognized clock data as a separate download.</p>
+<h2>Get the save out (RetroArch (mGBA))</h2>
+<ol><li>Save inside the game in RetroArch with mGBA and close the content.</li><li>Look under Settings → Directory for the save file location and copy the game’s .srm.</li><li>Open the copy here, confirm Game Boy Advance if asked and choose Plain save (.sav). Keep any separate clock download.</li></ol>
+<h2>Put it in (Plain GBA save)</h2>
+<ol><li>Back up any existing destination save first. Use that copy as your reference. Only create a test save if none exists. Close the game before copying files.</li><li>Check that it expects a plain .sav of the same size. Use its exact name and location for the download.</li><li>Open the game and check progress and any in-game clock before saving.</li></ol>
+<h2>Troubleshooting</h2>
+<dl><dt>The receipt shows only a name change.</dt><dd>A plain cartridge save can already contain the right bytes. Match the name your destination created.</dd><dt>The clock restarted.</dt><dd>Keep the original and clock download. If the destination expects the same appended clock data, try the option that keeps it together.</dd></dl>
+<p>Instructions checked against emulator documentation on 2026-12-30</p>
+</div></div>
+</body>
+</html>
