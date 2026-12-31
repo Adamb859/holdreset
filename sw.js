@@ -1,8 +1,8 @@
 // Cache storage is shared by every site on the same origin, so the name
 // carries this site's own path and only caches under that path are removed.
 const PREFIX = "holdreset:" + self.registration.scope + ":";
-const CACHE = PREFIX + "af963827ae802689";
-const FILES = ["./","assets/index-Cx-zHW-W.js","assets/index-QwQ1h_Bl.css","delta-to-retroarch-gba.html","desmume-to-delta.html","desmume-to-sav.html","duckstation-to-retroarch.html","icon-dark.svg","icon.svg","manifest.webmanifest","retroarch-to-delta-n64.html","srm-to-sav.html"];
+const CACHE = PREFIX + "efcb8c23fd40e842";
+const FILES = ["./","assets/index-ChIHE0wP.css","assets/index-v512yUYa.js","delta-to-retroarch-gba.html","desmume-to-delta.html","desmume-to-sav.html","duckstation-to-retroarch.html","icon-dark.svg","icon.svg","manifest.webmanifest","retroarch-to-delta-n64.html","srm-to-sav.html"];
 const SHELL = new URL("./", self.registration.scope).href;
 // Every page of the site, by the address it is stored under. The front page
 // answers to the folder and to index.html; a guide answers with or without
